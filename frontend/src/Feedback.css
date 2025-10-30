@@ -1,0 +1,117 @@
+/* Reset and Background */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top right, #0f1c2e, #08101f);
+  color: #e0f7fa;
+}
+
+/* Container */
+.feedback-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Title */
+.feedback-container h2 {
+  background: linear-gradient(135deg, #00bcd4, #2196f3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Feedback Form */
+.feedback-form {
+  background: rgba(10, 25, 47, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+  padding: 30px 25px;
+  max-width: 500px;
+  width: 100%;
+  backdrop-filter: blur(6px);
+}
+
+/* Labels */
+.feedback-form label {
+  display: block;
+  color: #b3e5fc;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+/* Inputs & Textarea */
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0f7fa;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Textarea */
+.feedback-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+/* Submit Button */
+.feedback-form button {
+  width: 100%;
+  border: none;
+  background: linear-gradient(135deg, #00bcd4, #2196f3);
+  color: white;
+  font-size: 1.1rem;
+  padding: 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
+
+.feedback-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+}
+
+/* Success Message */
+.feedback-success {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: #00e5ff;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: 15px;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .feedback-form {
+    padding: 20px;
+  }
+  .feedback-container h2 {
+    font-size: 1.6rem;
+  }
+}

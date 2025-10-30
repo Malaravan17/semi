@@ -1,0 +1,155 @@
+/* Chatbot Container */
+.chatbot-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* NEW: slightly different color tone from dashboard */
+  background: radial-gradient(circle at top left, #121f36, #0a1628);
+  box-shadow: 0 0 25px rgba(235, 78, 5, 0.08);
+  border: 1px solid rgba(193, 41, 135, 0.15);
+}
+
+/* Header */
+.chatbot-container h3 {
+  background: linear-gradient(135deg, #00d4ff, #7a4af7);
+  color: #e0f7fa;
+  padding: 16px;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 12px rgba(0, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+}
+
+/* Chat Window */
+.chat-window {
+  padding: 18px;
+  height: 620px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* NEW: distinct dark-teal gradient */
+  background: linear-gradient(180deg, rgba(25, 114, 94, 0.9), rgba(14, 30, 55, 0.95));
+  backdrop-filter: blur(6px);
+}
+
+/* Message Bubbles */
+.chat-message {
+  padding: 10px 14px;
+  border-radius: 18px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Bot Messages */
+.chat-message.bot {
+  background: linear-gradient(135deg, #202f4f, #1a2238);
+  color: #cce8ff;
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.15);
+}
+
+/* User Messages */
+.chat-message.user {
+  background: linear-gradient(135deg, #4ac0f7, #7a4af7);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.35);
+}
+
+/* Typing Indicator */
+.chat-message.bot.loading {
+  padding: 16px 14px;
+}
+
+.typing-indicator span {
+  height: 8px;
+  width: 8px;
+  background-color: #4ac0f7;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bounce 1.3s infinite;
+  margin: 0 2px;
+  opacity: 0.8;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+/* Input Form */
+.chat-form {
+  display: flex;
+  border-top: 1px solid rgba(0, 255, 255, 0.15);
+  padding: 10px;
+  background: rgba(10, 25, 47, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+/* Input Field */
+.chat-form input[type="text"] {
+  flex-grow: 1;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e0f7fa;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.chat-form input[type="text"]:focus {
+  border-color: #e3e3e3;
+  box-shadow: 0 0 8px rgba(122, 74, 247, 0.4);
+}
+
+/* Send Button */
+.chat-form button {
+  border: none;
+  background: linear-gradient(135deg, #4ac0f7, #7a4af7);
+  color: white;
+  cursor: pointer;
+  padding: 0 15px;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.25);
+}
+
+.chat-form button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(122, 74, 247, 0.5);
+}
+
+/* Mic Button (Listening State) */
+.mic-button.listening {
+  color: #ff5252;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
